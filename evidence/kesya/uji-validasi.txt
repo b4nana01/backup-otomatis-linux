@@ -1,0 +1,10 @@
+=== V-01 positif: sumber dan tujuan valid ===
+[OK] Sumber valid: tests/test-data
+[OK] Tujuan valid: output
+exit status: 0
+=== V-02 negatif: sumber tidak ada ===
+[ERROR] Sumber '/tidak/ada' tidak ditemukan.
+exit status: 2
+=== V-03 negatif: parameter kurang ===
+[ERROR] Jumlah parameter salah. Penggunaan: ./scripts/validate.sh [<sumber> <tujuan>]
+exit status: 1
