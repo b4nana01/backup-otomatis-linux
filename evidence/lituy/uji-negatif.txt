@@ -1,0 +1,9 @@
+UJI NEGATIF: sumber tidak ada
+ERROR: sumber '/folder/tidak/ada' tidak ditemukan
+exit status: 2
+UJI NEGATIF: tujuan tidak ada
+ERROR: tujuan '/folder/tidak/ada' tidak ada atau tidak bisa ditulis
+exit status: 4
+UJI NEGATIF: tujuan read-only
+ERROR: tujuan '/tmp/readonly' tidak ada atau tidak bisa ditulis
+exit status: 4
