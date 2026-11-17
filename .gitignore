@@ -1,0 +1,4 @@
+# Runtime files
+logs/backup.log
+output/backup.lock
+output/*.tar.gz
