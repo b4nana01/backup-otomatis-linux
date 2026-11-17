@@ -1,0 +1,3 @@
+UJI POSITIF
+Backup berhasil: /Users/safatalitha/Documents/backup-otomatis-linux/output/backup_20261117_112510.tar.gz
+exit status: 0
