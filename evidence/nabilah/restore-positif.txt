@@ -1,0 +1,8 @@
+Script started on 2026-11-18 21:06:03+07:00 [COMMAND="bash scripts/restore.sh output/backup_20261118_205448.tar.gz && diff -r tests/test-data restore-output/test-data" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="39"]
+Memulai proses restore...
+Arsip : output/backup_20261118_205448.tar.gz
+Tujuan: /home/ubuntu/backup-otomatis-linux/restore-output
+Restore berhasil.
+Pemeriksaan hasil restore: BERHASIL
+
+Script done on 2026-11-18 21:06:04+07:00 [COMMAND_EXIT_CODE="0"]
