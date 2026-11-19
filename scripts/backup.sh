@@ -13,13 +13,6 @@ source "$SCRIPT_DIR/report.sh"
 SRC="${1:-$DEFAULT_SOURCE}"
 DEST="${2:-$DEFAULT_DEST}"
 
-# Cadangan sementara: dipakai hanya kalau config.sh belum mendefinisikan kodenya.
-# Hapus blok ini setelah Ana memusatkan semua kode exit di config.sh.
-: "${EXIT_BACKUP_GAGAL:=5}"
-: "${EXIT_LOCK_GAGAL:=6}"
-: "${EXIT_CHECKSUM_GAGAL:=7}"
-: "${EXIT_LAPORAN_GAGAL:=8}"
-
 # Validasi sumber
 if [ ! -e "$SRC" ]; then
     echo "ERROR: sumber '$SRC' tidak ditemukan" >&2
@@ -67,7 +60,10 @@ fi
 HASIL_VERIFIKASI="VALID (SHA-256 sesuai)"
 STATUS_AKHIR="$EXIT_OK"
 
-if ! bash "$SCRIPT_DIR/verify.sh" generate "$ARCHIVE"; then
+if [ ! -s "$SCRIPT_DIR/verify.sh" ]; then
+    HASIL_VERIFIKASI="GAGAL: modul checksum belum tersedia"
+    STATUS_AKHIR="$EXIT_CHECKSUM_GAGAL"
+elif ! bash "$SCRIPT_DIR/verify.sh" generate "$ARCHIVE"; then
     HASIL_VERIFIKASI="GAGAL: checksum tidak dapat dibuat"
     STATUS_AKHIR="$EXIT_CHECKSUM_GAGAL"
 elif ! bash "$SCRIPT_DIR/verify.sh" check "$ARCHIVE"; then
