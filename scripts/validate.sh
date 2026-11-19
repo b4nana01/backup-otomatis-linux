@@ -1,5 +1,5 @@
 #!/bin/bash
-# validate.s
+# validate.sh
 # Exit status: 0 = valid, 1-4 = lihat config/config.sh
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
