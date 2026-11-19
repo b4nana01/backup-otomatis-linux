@@ -1,0 +1,11 @@
+PENGUJIAN LOCK POSITIF
+
+Tujuan:
+Memastikan proses backup dapat memperoleh lock ketika tidak ada proses backup lain yang berjalan.
+
+Hasil:
+[OK] Lock berhasil diperoleh.
+[OK] Lock berhasil dilepaskan.
+
+Kesimpulan:
+Mekanisme flock berhasil mengatur akses proses backup sehingga lock dapat diperoleh dan dilepaskan dengan benar.

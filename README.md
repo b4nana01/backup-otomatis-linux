@@ -17,6 +17,29 @@ Shell Script.
 7. Pembuatan laporan backup.
 8. Pengujian Docker menggunakan read-only bind mount.
 
+## Cara Menjalankan
+
+Dari terminal Ubuntu, masuk ke direktori proyek dan jalankan:
+
+```bash
+bash main.sh
+```
+
+| Menu | Fungsi |
+| --- | --- |
+| **1 — Backup Data** | Membuat arsip dari `tests/test-data` ke `output/`, memverifikasi checksum SHA-256, dan menulis ringkasan backup. |
+| **2 — Restore Data** | Memulihkan arsip terbaru ke `restore-output/` setelah checksum lolos verifikasi. |
+| **3 — Lihat Laporan Backup** | Menampilkan riwayat aktivitas dari `logs/backup.log`. |
+| **4 — Keluar** | Menutup program dan kembali ke terminal. |
+
+Setelah backup, baca ringkasan terakhir dari terminal:
+
+```bash
+cat output/laporan.txt
+```
+
+Ringkasan berisi nama arsip, waktu backup, dan hasil verifikasi.
+
 ## Struktur Folder
 
 - main.sh : Program utama.
