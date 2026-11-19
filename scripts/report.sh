@@ -36,6 +36,25 @@ show_report() {
     echo "=================================="
 }
 
+tulis_laporan_backup() {
+    local arsip="$1"
+    local waktu="$2"
+    local hasil="$3"
+    local laporan="$PROJECT_ROOT/output/laporan.txt"
+    local sementara
+
+    sementara=$(mktemp "${laporan}.XXXXXX") || return 1
+
+    if printf 'LAPORAN BACKUP\nNama arsip: %s\nWaktu backup: %s\nHasil verifikasi: %s\n' \
+        "$(basename -- "$arsip")" "$waktu" "$hasil" > "$sementara" &&
+        mv -f -- "$sementara" "$laporan"; then
+        return 0
+    fi
+
+    rm -f -- "$sementara"
+    return 1
+}
+
 # Jika dijalankan langsung, tampilkan laporan
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
     show_report
