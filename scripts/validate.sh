@@ -30,7 +30,7 @@ pesan_error "Sumber '$SUMBER' tidak ditemukan."
 exit "$EXIT_SUMBER_TIDAK_ADA"
 fi
 if [ ! -d "$SUMBER" ]; then
-pesan_error "Sumber '$SUMBER' bukan direktori."
+pesan_error "$EXIT_SUMBER_BUKAN_DIREKTORI" "Sumber '$SUMBER' bukan direktori."
 exit "$EXIT_SUMBER_TIDAK_ADA"
 fi
 if [ ! -r "$SUMBER" ] || [ ! -x "$SUMBER" ]; then
