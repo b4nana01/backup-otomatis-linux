@@ -13,8 +13,12 @@ source "$SCRIPT_DIR/report.sh"
 SRC="${1:-$DEFAULT_SOURCE}"
 DEST="${2:-$DEFAULT_DEST}"
 
-EXIT_BACKUP_GAGAL=5
-EXIT_LOCK_GAGAL=6
+# Cadangan sementara: dipakai hanya kalau config.sh belum mendefinisikan kodenya.
+# Hapus blok ini setelah Ana memusatkan semua kode exit di config.sh.
+: "${EXIT_BACKUP_GAGAL:=5}"
+: "${EXIT_LOCK_GAGAL:=6}"
+: "${EXIT_CHECKSUM_GAGAL:=7}"
+: "${EXIT_LAPORAN_GAGAL:=8}"
 
 # Validasi sumber
 if [ ! -e "$SRC" ]; then
@@ -52,36 +56,40 @@ WAKTU_BACKUP=$(date '+%Y-%m-%d %H:%M:%S')
 ARCHIVE="$DEST/backup_${TIMESTAMP}.tar.gz"
 
 # Proses pembuatan arsip
-if tar -czf "$ARCHIVE" -C "$(dirname "$SRC")" "$(basename "$SRC")"; then
-    echo "Backup berhasil: $ARCHIVE"
-    log_event "SUCCESS" "Backup berhasil: $ARCHIVE"
-        HASIL_VERIFIKASI="Belum diverifikasi (verify.sh belum tersedia)"
-    STATUS_AKHIR="$EXIT_OK"
-
-    if [ -s "$SCRIPT_DIR/verify.sh" ]; then
-        if ! bash "$SCRIPT_DIR/verify.sh" generate "$ARCHIVE"; then
-            HASIL_VERIFIKASI="Gagal membuat checksum"
-            STATUS_AKHIR=1
-        elif bash "$SCRIPT_DIR/verify.sh" check "$ARCHIVE"; then
-            HASIL_VERIFIKASI="VALID (SHA-256 sesuai)"
-        else
-            HASIL_VERIFIKASI="Verifikasi checksum gagal"
-            STATUS_AKHIR=1
-        fi
-    fi
-
-    if ! tulis_laporan_backup "$ARCHIVE" "$WAKTU_BACKUP" "$HASIL_VERIFIKASI"; then
-        echo "ERROR: Gagal menulis output/laporan.txt" >&2
-        log_event "ERROR" "Laporan backup gagal ditulis untuk $ARCHIVE"
-        exit 1
-    fi
-
-    echo "Laporan tersimpan: $PROJECT_ROOT/output/laporan.txt"
-    log_event "INFO" "Hasil verifikasi: $HASIL_VERIFIKASI"
-    exit "$STATUS_AKHIR"
-else
+if ! tar -czf "$ARCHIVE" -C "$(dirname "$SRC")" "$(basename "$SRC")"; then
     echo "ERROR: proses tar gagal" >&2
     rm -f "$ARCHIVE"
     log_event "ERROR" "Backup gagal: proses tar gagal untuk sumber $SRC"
     exit "$EXIT_BACKUP_GAGAL"
 fi
+
+# Checksum: kegagalan di sini = backup gagal
+HASIL_VERIFIKASI="VALID (SHA-256 sesuai)"
+STATUS_AKHIR="$EXIT_OK"
+
+if ! bash "$SCRIPT_DIR/verify.sh" generate "$ARCHIVE"; then
+    HASIL_VERIFIKASI="GAGAL: checksum tidak dapat dibuat"
+    STATUS_AKHIR="$EXIT_CHECKSUM_GAGAL"
+elif ! bash "$SCRIPT_DIR/verify.sh" check "$ARCHIVE"; then
+    HASIL_VERIFIKASI="GAGAL: checksum tidak cocok"
+    STATUS_AKHIR="$EXIT_CHECKSUM_GAGAL"
+fi
+
+# Laporan tetap ditulis, baik sukses maupun gagal
+if ! tulis_laporan_backup "$ARCHIVE" "$WAKTU_BACKUP" "$HASIL_VERIFIKASI"; then
+    echo "ERROR: Gagal menulis output/laporan.txt" >&2
+    log_event "ERROR" "Laporan backup gagal ditulis untuk $ARCHIVE"
+    exit "$EXIT_LAPORAN_GAGAL"
+fi
+
+if [ "$STATUS_AKHIR" -ne "$EXIT_OK" ]; then
+    echo "ERROR: backup gagal, $HASIL_VERIFIKASI" >&2
+    log_event "ERROR" "Backup gagal: $HASIL_VERIFIKASI ($ARCHIVE)"
+    rm -f "$ARCHIVE" "$ARCHIVE.sha256"
+    exit "$STATUS_AKHIR"
+fi
+
+echo "Backup berhasil: $ARCHIVE"
+echo "Laporan tersimpan: $PROJECT_ROOT/output/laporan.txt"
+log_event "SUCCESS" "Backup berhasil: $ARCHIVE ($HASIL_VERIFIKASI)"
+exit "$EXIT_OK"
