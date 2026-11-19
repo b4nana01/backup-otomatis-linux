@@ -35,7 +35,8 @@ if [ ! -e "$SUMBER" ]; then
 fi
 
 if [ ! -d "$SUMBER" ]; then
-    gagal "$EXIT_SUMBER_BUKAN_DIREKTORI" "Sumber '$SUMBER' bukan direktori."
+pesan_error "$EXIT_SUMBER_BUKAN_DIREKTORI" "Sumber '$SUMBER' bukan direktori."
+exit "$EXIT_SUMBER_TIDAK_ADA"
 fi
 
 if [ ! -r "$SUMBER" ] || [ ! -x "$SUMBER" ]; then
