@@ -1,6 +1,6 @@
 #!/bin/bash
 # validate.sh
-# Exit status: 0 = valid, 1-4 = lihat config/config.sh
+# Kode exit didefinisikan di config/config.sh.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../config/config.sh"
@@ -35,7 +35,7 @@ if [ ! -e "$SUMBER" ]; then
 fi
 
 if [ ! -d "$SUMBER" ]; then
-    gagal "$EXIT_SUMBER_TIDAK_ADA" "Sumber '$SUMBER' bukan direktori."
+    gagal "$EXIT_SUMBER_BUKAN_DIREKTORI" "Sumber '$SUMBER' bukan direktori."
 fi
 
 if [ ! -r "$SUMBER" ] || [ ! -x "$SUMBER" ]; then

@@ -20,9 +20,15 @@ if [ ! -e "$SRC" ]; then
     exit "$EXIT_SUMBER_TIDAK_ADA"
 fi
 
-if [ ! -d "$SRC" ] || [ ! -r "$SRC" ]; then
-    echo "ERROR: sumber '$SRC' tidak bisa dibaca" >&2
-    log_event "ERROR" "Backup gagal: sumber '$SRC' tidak bisa dibaca"
+if [ ! -d "$SRC" ]; then
+    echo "ERROR: sumber '$SRC' bukan direktori" >&2
+    log_event "ERROR" "Backup gagal: sumber '$SRC' bukan direktori"
+    exit "$EXIT_SUMBER_BUKAN_DIREKTORI"
+fi
+
+if [ ! -r "$SRC" ] || [ ! -x "$SRC" ]; then
+    echo "ERROR: sumber '$SRC' tidak memiliki izin baca dan akses direktori yang diperlukan" >&2
+    log_event "ERROR" "Backup gagal: izin baca atau akses direktori tidak memadai untuk '$SRC'"
     exit "$EXIT_SUMBER_TIDAK_BISA_DIBACA"
 fi
 
