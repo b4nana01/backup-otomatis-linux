@@ -1,0 +1,13 @@
+PENGUJIAN LOCK NEGATIF
+
+Tujuan:
+Memastikan proses backup kedua ditolak ketika proses backup pertama masih memegang lock.
+
+Hasil:
+[ERROR] Proses backup lain sedang berjalan.
+
+Log:
+Backup ditolak: proses backup lain sedang berjalan.
+
+Kesimpulan:
+Mekanisme flock berhasil mencegah dua proses backup berjalan secara bersamaan.
