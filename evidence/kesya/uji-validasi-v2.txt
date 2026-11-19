@@ -1,0 +1,41 @@
+=== V-01 positif ===
+[OK] Sumber valid: tests/test-data
+[OK] Tujuan valid: output
+exit status: 0
+=== V-02 negatif: sumber tidak ada ===
+[ERROR] Sumber '/tidak/ada' tidak ditemukan.
+exit status: 2
+=== V-03 negatif: parameter kurang ===
+[ERROR] Jumlah parameter salah. Penggunaan: ./scripts/validate.sh [<sumber> <tujuan>]
+exit status: 1
+=== V-04 negatif: sumber bukan direktori ===
+[ERROR] Sumber 'README.md' bukan direktori.
+exit status: 2
+=== V-07 positif: tanpa argumen ===
+[OK] Sumber valid: /home/kesya/backup-otomatis-linux/tests/test-data
+[OK] Tujuan valid: /home/kesya/backup-otomatis-linux/output
+exit status: 0
+=== V-08 negatif: tujuan belum ada ===
+[OK] Sumber valid: tests/test-data
+[ERROR] Tujuan '/tmp/belum_ada_xyz' tidak ditemukan.
+exit status: 4
+=== V-09 negatif: tujuan di dalam sumber ===
+[OK] Sumber valid: tests/test-data
+[ERROR] Tujuan 'tests/test-data/dokumen' berada di dalam sumber 'tests/test-data'.
+exit status: 1
+=== V-05 negatif: sumber tanpa izin baca ===
+[ERROR] Tidak ada hak akses baca pada sumber '/tmp/sumber_terkunci'.
+exit status: 3
+(pemulihan: folder uji dihapus)
+=== V-06 negatif: tujuan tidak bisa ditulis ===
+[OK] Sumber valid: tests/test-data
+[ERROR] Tujuan '/tmp/tujuan_readonly' tidak bisa ditulisi.
+exit status: 4
+(pemulihan: folder uji dihapus)
+=== Log penolakan validasi ===
+[2026-11-19 09:24:37] [ERROR] Validasi gagal: Jumlah parameter salah. Penggunaan: ./scripts/validate.sh [<sumber> <tujuan>]
+[2026-11-19 09:24:37] [ERROR] Validasi gagal: Sumber 'README.md' bukan direktori.
+[2026-11-19 09:24:38] [ERROR] Validasi gagal: Tujuan '/tmp/belum_ada_xyz' tidak ditemukan.
+[2026-11-19 09:24:38] [ERROR] Validasi gagal: Tujuan 'tests/test-data/dokumen' berada di dalam sumber 'tests/test-data'.
+[2026-11-19 09:24:56] [ERROR] Validasi gagal: Tidak ada hak akses baca pada sumber '/tmp/sumber_terkunci'.
+[2026-11-19 09:24:56] [ERROR] Validasi gagal: Tujuan '/tmp/tujuan_readonly' tidak bisa ditulisi.
