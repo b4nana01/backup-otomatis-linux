@@ -1,5 +1,5 @@
 #!/bin/bash
-# Config.sh
+# config.sh - konfigurasi bersama proyek backup
 
 CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$CONFIG_DIR")"
@@ -19,19 +19,6 @@ EXIT_LAPORAN_GAGAL=11
 EXIT_CHECKSUM_TIDAK_VALID=12
 EXIT_PROSES_CHECKSUM_GAGAL=13
 EXIT_SUMBER_BUKAN_DIREKTORI=14
-
-DEFAULT_SOURCE="$PROJECT_ROOT/tests/test-data"
-DEFAULT_DEST="$PROJECT_ROOT/output"#!/bin/bash
-# Config.sh
-
-CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(dirname "$CONFIG_DIR")"
-
-EXIT_OK=0
-EXIT_PARAM_SALAH=1
-EXIT_SUMBER_TIDAK_ADA=2
-EXIT_SUMBER_TIDAK_BISA_DIBACA=3
-EXIT_TUJUAN_TIDAK_BISA_DITULIS=4
 
 DEFAULT_SOURCE="$PROJECT_ROOT/tests/test-data"
 DEFAULT_DEST="$PROJECT_ROOT/output"
