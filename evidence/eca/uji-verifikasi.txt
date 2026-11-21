@@ -1,0 +1,8 @@
+Memeriksa integritas arsip...
+Arsip: /tmp/eca-verify-revisi/backup-valid.tar.gz
+VALID: Arsip backup tidak mengalami perubahan.
+Exit status: 0
+Memeriksa integritas arsip...
+Arsip: /tmp/eca-verify-revisi/backup-valid.tar.gz
+VALID: Arsip backup tidak mengalami perubahan.
+Exit status: 0
