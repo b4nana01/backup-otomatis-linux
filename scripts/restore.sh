@@ -43,7 +43,7 @@ fi
 if ! bash "$SCRIPT_DIR/verify.sh" check "$ARCHIVE"; then
     echo "ERROR: Restore dibatalkan karena checksum tidak valid." >&2
     log_event "ERROR" "Restore ditolak: checksum tidak valid untuk $ARCHIVE"
-    exit 8
+    exit "$EXIT_CHECKSUM_TIDAK_VALID"
 fi
 
 # Membuat direktori tujuan jika belum tersedia

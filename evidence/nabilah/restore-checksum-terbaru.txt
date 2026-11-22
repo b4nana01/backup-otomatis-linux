@@ -1,0 +1,14 @@
+Script started on 2026-11-22 18:29:04+07:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="150" LINES="39"]
+]666;vte.shell.postexec=0\]7;file://ubuntu-VirtualBox/home/ubuntu/backup-otomatis-linux\]0;ubuntu@ubuntu-VirtualBox:~/backup-otomatis-linux\]666;vte.shell.precmd!\[?2004h]0;ubuntu@ubuntu-VirtualBox: ~/backup-otomatis-linux[01;32mubuntu@ubuntu-VirtualBox[00m:[01;34m~/backup-otomatis-linux[00m$ bash scripts/restire[K[K[K[Ktore.sh output [K/backup-uji-checksum.tar.gx[Kz restore-uji-gagal-4
+[?2004l]133;C\]666;vte.shell.preexec!\Memeriksa integritas arsip...
+Arsip: output/backup-uji-checksum.tar.gz
+TIDAK VALID: Checksum berbeda!
+Arsip mungkin telah dimodifikasi atau rusak.
+ERROR: Restore dibatalkan karena checksum tidak valid.
+]666;vte.shell.postexec=12\]7;file://ubuntu-VirtualBox/home/ubuntu/backup-otomatis-linux\]0;ubuntu@ubuntu-VirtualBox:~/backup-otomatis-linux\]666;vte.shell.precmd!\[?2004h]0;ubuntu@ubuntu-VirtualBox: ~/backup-otomatis-linux[01;32mubuntu@ubuntu-VirtualBox[00m:[01;34m~/backup-otomatis-linux[00m$ [7mbash scripts/restore.sh output/backup-uji-tanpa-checksum.tar.gz restore-uji-tanpa-checksum-2[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cbash scripts/restore.sh output/backup-uji-tanpa-checksum.tar.gz restore-uji-tanpa-checksum-2
+[?2004l]133;C\]666;vte.shell.preexec!\ERROR: File checksum tidak ditemukan atau tidak bisa dibaca.
+ERROR: Restore dibatalkan karena checksum tidak valid.
+]666;vte.shell.postexec=12\]7;file://ubuntu-VirtualBox/home/ubuntu/backup-otomatis-linux\]0;ubuntu@ubuntu-VirtualBox:~/backup-otomatis-linux\]666;vte.shell.precmd!\[?2004h]0;ubuntu@ubuntu-VirtualBox: ~/backup-otomatis-linux[01;32mubuntu@ubuntu-VirtualBox[00m:[01;34m~/backup-otomatis-linux[00m$ exit
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+
+Script done on 2026-11-22 18:32:36+07:00 [COMMAND_EXIT_CODE="12"]
