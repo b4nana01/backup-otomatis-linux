@@ -1,0 +1,14 @@
+=== VI-01 positif: pembuatan checksum ===
+[OK] Checksum berhasil dibuat.
+[OK] Arsip: /tmp/eca-verify-revisi/backup-valid.tar.gz
+[OK] Checksum: /tmp/eca-verify-revisi/backup-valid.tar.gz.sha256
+[OK] SHA-256: f58262a6833887841be083a6f88cc808dd51b6f935b17b500306b10e00b1276f
+Exit status: 0
+
+=== VI-02 positif: pembaruan checksum ===
+[INFO] File checksum sudah ada dan akan diperbarui.
+[OK] Checksum berhasil dibuat.
+[OK] Arsip: /tmp/eca-verify-revisi/backup-valid.tar.gz
+[OK] Checksum: /tmp/eca-verify-revisi/backup-valid.tar.gz.sha256
+[OK] SHA-256: f58262a6833887841be083a6f88cc808dd51b6f935b17b500306b10e00b1276f
+Exit status: 0

@@ -1,0 +1,6 @@
+=== VI-05 negatif: deteksi arsip yang dimodifikasi ===
+[OK] Arsip salinan berhasil dibuat.
+[OK] Checksum dibuat sebelum arsip dimodifikasi.
+[OK] Perubahan isi arsip berhasil dideteksi.
+[ERROR] Checksum berbeda. Arsip tidak valid.
+Exit status: 12

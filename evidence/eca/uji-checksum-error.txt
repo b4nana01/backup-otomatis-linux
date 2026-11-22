@@ -1,0 +1,17 @@
+=== VI-06 negatif: format checksum tidak valid ===
+[ERROR] Format checksum tidak valid.
+Exit status: 12
+
+=== VI-07 negatif: proses pembuatan checksum gagal ===
+[ERROR] Proses pembuatan checksum gagal.
+Exit status: 13
+
+=== VI-08 negatif: gagal membuat file sementara ===
+[INFO] File checksum sudah ada dan akan diperbarui.
+[ERROR] mktemp: Permission denied.
+[ERROR] Gagal membuat file sementara checksum.
+Exit status: 4
+
+=== VI-09 positif: perlindungan checksum lama ===
+[OK] Kedua file checksum identik.
+Exit status: 0

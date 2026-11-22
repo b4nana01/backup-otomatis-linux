@@ -1,0 +1,21 @@
+=== VI-10 positif: pengujian logging ===
+[INFO] Checksum lama akan diperbarui.
+[2026-11-21 21:30:42] [INFO] Checksum lama akan diperbarui: /tmp/eca-verify-revisi/backup-valid.tar.gz.sha256
+
+[SUCCESS] Pembuatan checksum berhasil.
+[2026-11-21 21:30:42] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
+
+[SUCCESS] Verifikasi checksum berhasil.
+[2026-11-21 21:33:28] [SUCCESS] Verifikasi checksum berhasil: /tmp/eca-verify-revisi/backup-valid.tar.gz
+
+[ERROR] Arsip yang dimodifikasi berhasil terdeteksi.
+[2026-11-21 21:35:58] [ERROR] Verifikasi checksum gagal: arsip berubah atau rusak: /tmp/eca-verify-revisi/backup-modified.tar.gz
+
+[ERROR] Format checksum tidak valid.
+[2026-11-21 21:38:55] [ERROR] Format checksum tidak valid untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
+
+[ERROR] Proses pembuatan checksum gagal.
+[2026-11-21 21:41:02] [ERROR] Proses pembuatan checksum gagal untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
+
+[ERROR] Gagal membuat file sementara checksum.
+[2026-11-21 21:43:52] [ERROR] Gagal membuat file sementara checksum: /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz.sha256
