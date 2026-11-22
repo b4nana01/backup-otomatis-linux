@@ -40,6 +40,11 @@ if ! tar -tzf "$ARCHIVE" >/dev/null 2>&1; then
     exit "$EXIT_ARSIP_TIDAK_VALID"
 fi
 
+# Memeriksa checksum sebelum proses restore
+if ! bash "$SCRIPT_DIR/verify.sh" check "$ARCHIVE"; then
+    echo "ERROR: Restore dibatalkan karena checksum tidak valid." >&2
+    log_event "ERROR" "Restore ditolak: checksum tidak valid untuk $ARCHIVE"
+    exit "$EXIT_CHECKSUM_TIDAK_VALID"
 # Verifikasi checksum sebelum membuat folder tujuan atau mengekstrak arsip.
 if [ ! -s "$SCRIPT_DIR/verify.sh" ]; then
     echo "ERROR: Restore dibatalkan karena verify.sh belum tersedia." >&2
