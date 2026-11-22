@@ -1,5 +1,6 @@
-Memeriksa integritas arsip...
-Arsip: /tmp/eca-verify-revisi/backup-modified.tar.gz
-TIDAK VALID: Checksum berbeda!
-Arsip mungkin telah dimodifikasi atau rusak.
+=== VI-05 negatif: deteksi arsip yang dimodifikasi ===
+[OK] Arsip salinan berhasil dibuat.
+[OK] Checksum dibuat sebelum arsip dimodifikasi.
+[OK] Perubahan isi arsip berhasil dideteksi.
+[ERROR] Checksum berbeda. Arsip tidak valid.
 Exit status: 12

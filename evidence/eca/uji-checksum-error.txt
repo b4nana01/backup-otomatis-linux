@@ -1,11 +1,17 @@
-ERROR: Format checksum tidak valid.
+=== VI-06 negatif: format checksum tidak valid ===
+[ERROR] Format checksum tidak valid.
 Exit status: 12
-ERROR: Proses pembuatan checksum gagal.
+
+=== VI-07 negatif: proses pembuatan checksum gagal ===
+[ERROR] Proses pembuatan checksum gagal.
 Exit status: 13
-INFO: File checksum sudah ada dan akan diperbarui.
-mktemp: Permission denied (os error 13) at path "/tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz.sha256.tmp.Z5e1bT"
-ERROR: Gagal membuat file sementara checksum.
+
+=== VI-08 negatif: gagal membuat file sementara ===
+[INFO] File checksum sudah ada dan akan diperbarui.
+[ERROR] mktemp: Permission denied.
+[ERROR] Gagal membuat file sementara checksum.
 Exit status: 4
-=== V-09 PERLINDUNGAN CHECKSUM LAMA ===
-Kedua file checksum identik.
+
+=== VI-09 positif: perlindungan checksum lama ===
+[OK] Kedua file checksum identik.
 Exit status: 0

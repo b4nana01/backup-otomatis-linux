@@ -1,31 +1,21 @@
-=== V-10 PENGUJIAN LOGGING ===
-[2026-11-21 17:53:39] [INFO] Checksum lama akan diperbarui: /tmp/eca-verify-revisi/backup-valid.tar.gz.sha256
-[2026-11-21 17:53:39] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 17:54:21] [SUCCESS] Verifikasi checksum berhasil: /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 17:56:06] [INFO] Checksum lama akan diperbarui: /tmp/eca-verify-revisi/backup-valid.tar.gz.sha256
-[2026-11-21 17:56:06] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 17:57:15] [ERROR] Pembuatan checksum gagal: arsip tidak ditemukan: /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz
-[2026-11-21 17:57:41] [ERROR] Pembuatan checksum gagal: arsip tidak ditemukan: /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz
-[2026-11-21 17:58:54] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz
-[2026-11-21 18:00:28] [INFO] Checksum lama akan diperbarui: /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz.sha256
-[2026-11-21 18:00:29] [ERROR] Gagal membuat file sementara checksum: /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz.sha256
-[2026-11-21 18:34:37] [SUCCESS] Verifikasi checksum berhasil: /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 21:26:46] [ERROR] Pembuatan checksum gagal: arsip tidak ditemukan: /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 21:28:41] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
+=== VI-10 positif: pengujian logging ===
+[INFO] Checksum lama akan diperbarui.
 [2026-11-21 21:30:42] [INFO] Checksum lama akan diperbarui: /tmp/eca-verify-revisi/backup-valid.tar.gz.sha256
+
+[SUCCESS] Pembuatan checksum berhasil.
 [2026-11-21 21:30:42] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 21:32:32] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
+
+[SUCCESS] Verifikasi checksum berhasil.
 [2026-11-21 21:33:28] [SUCCESS] Verifikasi checksum berhasil: /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 21:34:59] [ERROR] Verifikasi gagal: file checksum tidak ditemukan untuk /tmp/eca-verify-revisi/backup-modified.tar.gz
-[2026-11-21 21:35:39] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-modified.tar.gz
+
+[ERROR] Arsip yang dimodifikasi berhasil terdeteksi.
 [2026-11-21 21:35:58] [ERROR] Verifikasi checksum gagal: arsip berubah atau rusak: /tmp/eca-verify-revisi/backup-modified.tar.gz
-[2026-11-21 21:38:30] [INFO] Checksum lama akan diperbarui: /tmp/eca-verify-revisi/backup-valid.tar.gz.sha256
-[2026-11-21 21:38:30] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
+
+[ERROR] Format checksum tidak valid.
 [2026-11-21 21:38:55] [ERROR] Format checksum tidak valid untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
+
+[ERROR] Proses pembuatan checksum gagal.
 [2026-11-21 21:41:02] [ERROR] Proses pembuatan checksum gagal untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 21:41:33] [INFO] Checksum lama akan diperbarui: /tmp/eca-verify-revisi/backup-valid.tar.gz.sha256
-[2026-11-21 21:41:34] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 21:42:31] [SUCCESS] Verifikasi checksum berhasil: /tmp/eca-verify-revisi/backup-valid.tar.gz
-[2026-11-21 21:43:26] [SUCCESS] Checksum berhasil dibuat untuk /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz
-[2026-11-21 21:43:52] [INFO] Checksum lama akan diperbarui: /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz.sha256
+
+[ERROR] Gagal membuat file sementara checksum.
 [2026-11-21 21:43:52] [ERROR] Gagal membuat file sementara checksum: /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz.sha256

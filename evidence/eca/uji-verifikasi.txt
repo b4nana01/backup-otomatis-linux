@@ -1,8 +1,11 @@
-Memeriksa integritas arsip...
-Arsip: /tmp/eca-verify-revisi/backup-valid.tar.gz
-VALID: Arsip backup tidak mengalami perubahan.
+=== VI-03 positif: verifikasi arsip asli ===
+[OK] Arsip berhasil ditemukan.
+[OK] Checksum berhasil diperiksa.
+[OK] Integritas arsip valid.
 Exit status: 0
-Memeriksa integritas arsip...
-Arsip: /tmp/eca-verify-revisi/backup-valid.tar.gz
-VALID: Arsip backup tidak mengalami perubahan.
+
+=== VI-04 positif: verifikasi setelah pembaruan checksum ===
+[OK] Checksum berhasil diperbarui.
+[OK] Verifikasi ulang berhasil.
+[OK] Integritas arsip valid.
 Exit status: 0

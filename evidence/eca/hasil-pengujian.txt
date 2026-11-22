@@ -1,31 +1,36 @@
 ============================================================
-DOKUMENTASI PENGUJIAN VERIFIKASI INTEGRITAS BACKUP
+DOKUMENTASI HASIL PENGUJIAN VERIFIKASI INTEGRITAS BACKUP
 ============================================================
 
 Nama          : Keisha Andiani
 Kelompok      : 5A
 Proyek        : Sistem Otomasi Backup dan Pemulihan Data Linux
 Mata Kuliah   : Sistem Operasi
-Branch        : perbaikan-verifikasi-eca
+Tugas         : Verifikasi Integritas Backup
 File Program  : scripts/verify.sh
+Branch Pengembangan : perbaikan-verifikasi-eca
+Branch Integrasi    : main
 
 ============================================================
 1. TUJUAN PENGUJIAN
 ============================================================
 
-Pengujian dilakukan untuk memastikan bahwa script verify.sh dapat membuat checksum SHA-256 dan memeriksa integritas arsip backup.
+Pengujian dilakukan untuk memastikan bahwa script verify.sh mampu membuat checksum SHA-256 dan memeriksa integritas arsip backup.
 
-Selain itu, pengujian dilakukan untuk memastikan bahwa script mampu menangani kegagalan proses checksum, memberikan exit status yang sesuai, serta mencatat aktivitas melalui fungsi log_event.
+Selain itu, pengujian bertujuan untuk memastikan bahwa script dapat mendeteksi perubahan pada arsip, menangani kesalahan selama proses checksum, memberikan exit status yang sesuai, serta mencatat aktivitas melalui fungsi log_event.
 
-Pengujian mencakup:
-1. Pembuatan checksum arsip.
-2. Verifikasi arsip asli.
-3. Deteksi arsip yang telah dimodifikasi.
-4. Validasi format checksum.
-5. Penanganan kegagalan proses sha256sum.
-6. Pengujian kegagalan penyimpanan checksum.
-7. Perlindungan checksum lama ketika proses pembaruan gagal.
-8. Pencatatan aktivitas ke file log.
+Pengujian mencakup beberapa skenario berikut:
+
+1. Pembuatan checksum pada arsip backup.
+2. Pembaruan file checksum yang sudah tersedia.
+3. Verifikasi integritas arsip asli.
+4. Verifikasi arsip setelah pembaruan checksum.
+5. Deteksi arsip yang telah dimodifikasi.
+6. Penanganan format checksum yang tidak valid.
+7. Penanganan kegagalan proses sha256sum.
+8. Penanganan kegagalan pembuatan file sementara.
+9. Perlindungan checksum lama ketika proses pembaruan gagal.
+10. Pemeriksaan pencatatan aktivitas pada file log.
 
 ============================================================
 2. IMPLEMENTASI PROGRAM
@@ -35,15 +40,17 @@ File yang dikerjakan:
 scripts/verify.sh
 
 Perbaikan yang diterapkan:
-1. Mengaktifkan set -o pipefail.
+
+1. Mengaktifkan set -o pipefail untuk membantu penanganan kegagalan pada pipeline.
 2. Memeriksa status proses sha256sum secara eksplisit.
-3. Menggunakan exit status khusus dari config.sh.
-4. Menampilkan pesan kesalahan ketika proses checksum gagal.
-5. Menggunakan fungsi log_event untuk mencatat aktivitas.
-6. Menggunakan file sementara sebelum memperbarui checksum.
-7. Mempertahankan checksum lama apabila pembuatan file sementara gagal.
+3. Menggunakan exit status khusus yang telah didefinisikan pada config/config.sh.
+4. Menambahkan penanganan kesalahan ketika proses checksum gagal.
+5. Menggunakan fungsi log_event untuk mencatat aktivitas dan hasil proses.
+6. Menggunakan file sementara sebelum memperbarui file checksum.
+7. Mempertahankan checksum lama apabila proses pembuatan file sementara gagal.
 
 Exit status yang digunakan:
+
 - EXIT_OK = 0
 - EXIT_SUMBER_TIDAK_ADA = 2
 - EXIT_SUMBER_TIDAK_BISA_DIBACA = 3
@@ -51,7 +58,7 @@ Exit status yang digunakan:
 - EXIT_CHECKSUM_TIDAK_VALID = 12
 - EXIT_PROSES_CHECKSUM_GAGAL = 13
 
-Mode penggunaan:
+Mode penggunaan program:
 
 Membuat checksum:
 bash scripts/verify.sh generate <arsip>
@@ -60,15 +67,17 @@ Memeriksa checksum:
 bash scripts/verify.sh check <arsip>
 
 ============================================================
-3. PENGUJIAN REVISI: DATA DUMMY
+3. PENGUJIAN FUNGSIONAL DAN PENANGANAN KESALAHAN
 ============================================================
 
-Pengujian revisi menggunakan arsip dummy yang dibuat khusus untuk menguji fungsi verify.sh.
+Pengujian dilakukan menggunakan arsip dummy yang dibuat khusus untuk memeriksa fungsi verifikasi integritas backup.
 
-Lokasi direktori:
- /tmp/eca-verify-revisi/
+Lokasi direktori pengujian:
+/tmp/eca-verify-revisi/
 
-A. Pembuatan checksum
+A. VI-01 — Pembuatan Checksum (Positif)
+
+Pengujian dilakukan dengan membuat checksum SHA-256 dari arsip backup yang valid.
 
 Perintah:
 bash scripts/verify.sh generate /tmp/eca-verify-revisi/backup-valid.tar.gz
@@ -82,7 +91,23 @@ Exit status:
 Status:
 BERHASIL
 
-B. Verifikasi arsip asli
+B. VI-02 — Pembaruan Checksum (Positif)
+
+Pengujian dilakukan dengan membuat ulang checksum ketika file checksum sebelumnya sudah tersedia.
+
+Hasil:
+INFO: File checksum sudah ada dan akan diperbarui.
+Checksum berhasil dibuat.
+
+Exit status:
+0
+
+Status:
+BERHASIL
+
+C. VI-03 — Verifikasi Arsip Asli (Positif)
+
+Pengujian dilakukan dengan memeriksa integritas arsip backup yang belum mengalami perubahan.
 
 Perintah:
 bash scripts/verify.sh check /tmp/eca-verify-revisi/backup-valid.tar.gz
@@ -96,9 +121,22 @@ Exit status:
 Status:
 BERHASIL
 
-C. Deteksi arsip yang dimodifikasi
+D. VI-04 — Verifikasi Setelah Pembaruan Checksum (Positif)
 
-Pengujian dilakukan dengan menyalin arsip asli, kemudian menambahkan data ke dalam arsip salinan setelah checksum dibuat.
+Pengujian dilakukan dengan memeriksa kembali arsip setelah proses pembaruan checksum berhasil dilakukan.
+
+Hasil:
+VALID: Arsip backup tidak mengalami perubahan.
+
+Exit status:
+0
+
+Status:
+BERHASIL
+
+E. VI-05 — Deteksi Arsip yang Dimodifikasi (Negatif)
+
+Pengujian dilakukan dengan menyalin arsip asli, membuat checksum untuk arsip salinan, kemudian mengubah isi arsip tersebut.
 
 Hasil:
 TIDAK VALID: Checksum berbeda!
@@ -110,7 +148,7 @@ Exit status:
 Status:
 BERHASIL
 
-D. Validasi format checksum tidak valid
+F. VI-06 — Format Checksum Tidak Valid (Negatif)
 
 Pengujian dilakukan dengan mengganti isi file checksum menggunakan teks yang bukan merupakan nilai SHA-256.
 
@@ -126,9 +164,9 @@ Exit status:
 Status:
 BERHASIL
 
-E. Pengujian kegagalan proses sha256sum
+G. VI-07 — Kegagalan Proses sha256sum (Negatif)
 
-Pengujian dilakukan dengan membuat program sha256sum pengganti yang sengaja mengembalikan status gagal.
+Pengujian dilakukan dengan membuat program sha256sum pengganti yang sengaja mengembalikan status gagal untuk menguji penanganan kesalahan proses checksum.
 
 Hasil:
 ERROR: Proses pembuatan checksum gagal.
@@ -139,37 +177,9 @@ Exit status:
 Status:
 BERHASIL
 
-F. Pengujian pembaruan checksum
+H. VI-08 — Kegagalan Pembuatan File Sementara (Negatif)
 
-Pengujian dilakukan dengan membuat checksum baru ketika file checksum sebelumnya sudah tersedia.
-
-Hasil:
-INFO: File checksum sudah ada dan akan diperbarui.
-Checksum berhasil dibuat.
-
-Exit status:
-0
-
-Status:
-BERHASIL
-
-G. Verifikasi setelah pembaruan checksum
-
-Perintah:
-bash scripts/verify.sh check /tmp/eca-verify-revisi/backup-valid.tar.gz
-
-Hasil:
-VALID: Arsip backup tidak mengalami perubahan.
-
-Exit status:
-0
-
-Status:
-BERHASIL
-
-H. Pengujian kegagalan pembuatan file sementara
-
-Pengujian dilakukan dengan membuat direktori read-only agar proses mktemp tidak dapat membuat file sementara checksum.
+Pengujian dilakukan dengan menggunakan direktori read-only sehingga proses mktemp tidak dapat membuat file sementara untuk pembaruan checksum.
 
 Hasil:
 ERROR: Gagal membuat file sementara checksum.
@@ -180,9 +190,9 @@ Exit status:
 Status:
 BERHASIL
 
-I. Pengujian perlindungan checksum lama
+I. VI-09 — Perlindungan Checksum Lama (Positif)
 
-Pengujian dilakukan dengan membandingkan file checksum awal dan checksum yang masih tersimpan setelah proses pembaruan gagal.
+Pengujian dilakukan dengan membandingkan file checksum awal dan file checksum yang masih tersimpan setelah proses pembaruan gagal.
 
 Perintah:
 cmp /tmp/eca-verify-revisi/readonly/backup-write-test.tar.gz.sha256 /tmp/eca-verify-revisi/checksum-awal.sha256
@@ -200,56 +210,71 @@ BERHASIL
 4. PENGUJIAN LOGGING
 ============================================================
 
-Pemeriksaan dilakukan terhadap file:
+Pemeriksaan dilakukan untuk memastikan bahwa aktivitas pada script verify.sh tercatat melalui fungsi log_event.
+
+File yang diperiksa:
 logs/backup.log
 
 Perintah:
-tail -n 20 logs/backup.log
+tail -n 30 logs/backup.log
 
 Hasil pengujian:
+
 1. Aktivitas pembuatan checksum berhasil tercatat dengan status SUCCESS.
-2. Verifikasi arsip asli berhasil tercatat dengan status SUCCESS.
-3. Arsip yang dimodifikasi tercatat dengan status ERROR.
-4. Format checksum tidak valid tercatat dengan status ERROR.
-5. Kegagalan proses checksum tercatat dengan status ERROR.
+2. Pembaruan checksum tercatat dengan status INFO.
+3. Verifikasi arsip asli berhasil tercatat dengan status SUCCESS.
+4. Arsip yang telah dimodifikasi tercatat dengan status ERROR.
+5. Format checksum yang tidak valid tercatat dengan status ERROR.
+6. Kegagalan proses checksum tercatat dengan status ERROR.
+7. Kegagalan pembuatan file sementara tercatat dengan status ERROR.
 
 Status:
 BERHASIL
 
 ============================================================
-5. RINGKASAN HASIL PENGUJIAN REVISI
+5. RINGKASAN HASIL PENGUJIAN
 ============================================================
 
-1. Pembuatan checksum                  : BERHASIL (0)
-2. Verifikasi arsip asli                : BERHASIL (0)
-3. Deteksi arsip dimodifikasi           : BERHASIL (12)
-4. Validasi format checksum             : BERHASIL (12)
-5. Kegagalan proses sha256sum           : BERHASIL (13)
-6. Pembaruan checksum                   : BERHASIL (0)
-7. Verifikasi setelah pembaruan         : BERHASIL (0)
-8. Kegagalan pembuatan file sementara   : BERHASIL (4)
-9. Perlindungan checksum lama           : BERHASIL (0)
-10. Pencatatan aktivitas logging        : BERHASIL
+No.  Kode   Skenario Pengujian                 Hasil       Exit Status
+
+1.   VI-01  Pembuatan checksum                 BERHASIL    0
+2.   VI-02  Pembaruan checksum                 BERHASIL    0
+3.   VI-03  Verifikasi arsip asli              BERHASIL    0
+4.   VI-04  Verifikasi setelah pembaruan       BERHASIL    0
+5.   VI-05  Deteksi arsip dimodifikasi         BERHASIL    12
+6.   VI-06  Format checksum tidak valid        BERHASIL    12
+7.   VI-07  Proses sha256sum gagal             BERHASIL    13
+8.   VI-08  Pembuatan file sementara gagal     BERHASIL    4
+9.   VI-09  Perlindungan checksum lama         BERHASIL    0
+10.  VI-10  Pencatatan aktivitas logging       BERHASIL    -
+
+Keterangan:
+- BERHASIL pada pengujian negatif berarti sistem berhasil mendeteksi dan menangani kondisi kesalahan sesuai skenario.
+- Exit status VI-10 tidak dicantumkan karena pengujian logging dilakukan melalui pemeriksaan file log, bukan berdasarkan exit status khusus.
 
 ============================================================
 6. KESIMPULAN
 ============================================================
 
-Berdasarkan pengujian yang telah dilakukan, script verify.sh berhasil menjalankan fungsi pembuatan dan pemeriksaan checksum SHA-256.
+Berdasarkan seluruh pengujian yang telah dilakukan, script verify.sh berhasil menjalankan fungsi pembuatan checksum SHA-256 dan pemeriksaan integritas arsip backup.
 
-Script mampu mendeteksi perubahan pada arsip backup, menolak format checksum yang tidak valid, serta menangani kegagalan proses sha256sum menggunakan exit status yang sesuai.
+Script mampu memverifikasi arsip asli, mendeteksi perubahan pada arsip, serta menangani format checksum yang tidak valid dan kegagalan proses sha256sum dengan exit status yang sesuai.
 
-Selain itu, aktivitas verifikasi berhasil dicatat melalui fungsi log_event. Mekanisme penyimpanan checksum menggunakan file sementara juga berhasil diuji. Ketika proses pembuatan file sementara gagal, checksum lama tetap utuh.
+Selain itu, mekanisme pembaruan checksum menggunakan file sementara berhasil diuji. Ketika proses pembuatan file sementara gagal, checksum lama tetap terlindungi dan tidak mengalami perubahan.
 
-Dengan demikian, revisi fungsi verifikasi integritas backup telah berhasil diuji menggunakan data dummy dan skenario kegagalan yang telah disiapkan.
+Aktivitas proses juga berhasil dicatat melalui fungsi log_event ke dalam file logs/backup.log, baik untuk proses yang berhasil maupun kondisi kesalahan.
+
+Dengan demikian, revisi script verifikasi integritas backup telah berhasil diuji menggunakan data dummy dan berbagai skenario pengujian positif maupun negatif.
 
 ============================================================
 DOKUMENTASI PENGUJIAN
 ============================================================
 
-Nama  : Keisha Andiani
-Tugas : Verifikasi Integritas Backup
-File  : scripts/verify.sh
-Branch: perbaikan-verifikasi-eca
+Nama   : Keisha Andiani
+Kelompok : 5A
+Tugas  : Verifikasi Integritas Backup
+File   : scripts/verify.sh
+Branch Pengembangan : perbaikan-verifikasi-eca
+Branch Integrasi    : main
 
 ============================================================
