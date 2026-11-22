@@ -1,4 +1,4 @@
 LAPORAN BACKUP
-Nama arsip: backup_20261119_091244.tar.gz
-Waktu backup: 2026-11-19 09:12:44
+Nama arsip: backup_20261120_105550.tar.gz
+Waktu backup: 2026-11-20 10:55:50
 Hasil verifikasi: VALID (SHA-256 sesuai)
