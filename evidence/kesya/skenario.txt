@@ -1,58 +1,19 @@
-./scripts/validate.sh tests/test-data output; echo "exit status: $?"
-[OK] Sumber valid: tests/test-data
-[OK] Tujuan valid: output
-exit status: 0
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ ./scripts/validate.sh /tidak/ada output; echo "exit status: $?"
-[ERROR] Sumber '/tidak/ada' tidak ditemukan.
-exit status: 2
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ ./scripts/validate.sh tests/test-data; echo "exit status: $?"
-[ERROR] Jumlah parameter salah. Penggunaan: ./scripts/validate.sh [<sumber> <tujuan>]
-exit status: 1
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ ./scripts/validate.sh README.md output; echo "exit status: $?"
-[ERROR] Sumber 'README.md' bukan direktori.
-exit status: 2
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ mkdir /tmp/sumber_terkunci && chmod 000 /tmp/sumber_terkunci
-./scripts/validate.sh /tmp/sumber_terkunci output; echo "exit status: $?"
-chmod 755 /tmp/sumber_terkunci && rmdir /tmp/sumber_terkunci
-echo "(pemulihan: folder uji dihapus)"
-[ERROR] Tidak ada hak akses baca pada sumber '/tmp/sumber_terkunci'.
-exit status: 3
-(pemulihan: folder uji dihapus)
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ mkdir /tmp/tujuan_readonly && chmod 555 /tmp/tujuan_readonly
-./scripts/validate.sh tests/test-data /tmp/tujuan_readonly; echo "exit status: $?"
-chmod 755 /tmp/tujuan_readonly && rmdir /tmp/tujuan_readonly
-echo "(pemulihan: folder uji dihapus)"
-[OK] Sumber valid: tests/test-data
-[ERROR] Tujuan '/tmp/tujuan_readonly' tidak bisa ditulisi.
-exit status: 4
-(pemulihan: folder uji dihapus)
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ ./scripts/validate.sh; echo "exit status: $?"
-[OK] Sumber valid: /home/kesya/backup-otomatis-linux/tests/test-data
-[OK] Tujuan valid: /home/kesya/backup-otomatis-linux/output
-exit status: 0
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ ls -l output/laporan.txt
--rw-rw-r-- 1 kesya kesya 19 Nov 14 11:52 output/laporan.txt
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ sudo docker images alpine
-[sudo: authenticate] Password:       
-                                                                i Info →   U  In Use
-IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA
-alpine:3.20   d9e853e87e55       12.2MB         3.71MB        
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ sudo docker run --rm \
-  --mount type=bind,src="$(pwd)/output",dst=/data,readonly \
-  alpine:3.20 cat /data/laporan.txt; echo "exit status: $?"
-Laporan uji Docker
-exit status: 0
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ sudo docker run --rm \
-  --mount type=bind,src="$(pwd)/output",dst=/data,readonly \
-  alpine:3.20 sh -c 'echo "uji perubahan" >> /data/laporan.txt'; echo "exit status: $?"
-sh: can't create /data/laporan.txt: Read-only file system
-exit status: 1
-kesya@ubuntu-VirtualBox:~/backup-otomatis-linux$ sha256sum output/laporan.txt
-sudo docker run --rm \
-  --mount type=bind,src="$(pwd)/output",dst=/data,readonly \
-  alpine:3.20 sh -c 'echo "uji perubahan" >> /data/laporan.txt'; echo "exit status: $?"
-sha256sum output/laporan.txt
-4b307643074cbf84ce3900eed27518e5faa0de7a09b2c8187f36f6c3bf2a77f7  output/laporan.txt
-sh: can't create /data/laporan.txt: Read-only file system
-exit status: 1
-4b307643074cbf84ce3900eed27518e5faa0de7a09b2c8187f36f6c3bf2a77f7  output/laporan.txt
+SKENARIO UJI VALIDASI (Kesya) - validate.sh
+
+Hasil jalan lengkap (perintah, output, exit status): evidence/kesya/uji-validasi-v2.txt
+Uji dijalankan sebagai user biasa, bukan root.
+
+ID    Jenis    Skenario                          Perintah                                               Diharapkan
+V-01  Positif  Sumber dan tujuan valid           ./scripts/validate.sh tests/test-data output           dua [OK], exit 0
+V-02  Negatif  Sumber tidak ada                  ./scripts/validate.sh /tidak/ada output                pesan error, exit 2
+V-03  Negatif  Parameter kurang                  ./scripts/validate.sh tests/test-data                  pesan error, exit 1
+V-04  Negatif  Sumber bukan direktori            ./scripts/validate.sh README.md output                 pesan error, exit 14
+V-05  Negatif  Sumber tanpa izin baca            sumber di-chmod 000                                    pesan error, exit 3
+V-06  Negatif  Tujuan tidak bisa ditulis         tujuan di-chmod 555                                    pesan error, exit 4
+V-07  Positif  Tanpa argumen (nilai bawaan)      ./scripts/validate.sh                                  dua [OK], exit 0
+V-08  Negatif  Tujuan belum ada                  ./scripts/validate.sh tests/test-data /tmp/belum_ada   pesan error, exit 4
+V-09  Negatif  Tujuan di dalam sumber            ./scripts/validate.sh tests/test-data tests/test-data/dokumen   pesan error, exit 1
+
+Pemulihan V-05 dan V-06: folder uji di /tmp diberi chmod 755 lalu dihapus (rmdir).
+Paket demo individu: V-01 (positif) dan V-02 (negatif).
+Bukti Docker: evidence/kesya/uji-docker.txt (dibuat dengan laporan dari alur proyek).
