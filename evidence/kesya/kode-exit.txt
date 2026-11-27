@@ -1,0 +1,70 @@
+7:EXIT_OK=0
+8:EXIT_PARAM_SALAH=1
+9:EXIT_SUMBER_TIDAK_ADA=2
+10:EXIT_SUMBER_TIDAK_BISA_DIBACA=3
+11:EXIT_TUJUAN_TIDAK_BISA_DITULIS=4
+12:EXIT_BACKUP_GAGAL=5
+13:EXIT_LOCK_GAGAL=6
+14:EXIT_RESTORE_GAGAL=7
+15:EXIT_CHECKSUM_GAGAL=8
+16:EXIT_ARSIP_TIDAK_VALID=9
+17:EXIT_RESTORE_KOSONG=10
+18:EXIT_LAPORAN_GAGAL=11
+19:EXIT_CHECKSUM_TIDAK_VALID=12
+20:EXIT_PROSES_CHECKSUM_GAGAL=13
+21:EXIT_SUMBER_BUKAN_DIREKTORI=14
+scripts/backup.sh:20:    exit "$EXIT_SUMBER_TIDAK_ADA"
+scripts/backup.sh:26:    exit "$EXIT_SUMBER_BUKAN_DIREKTORI"
+scripts/backup.sh:32:    exit "$EXIT_SUMBER_TIDAK_BISA_DIBACA"
+scripts/backup.sh:39:    exit "$EXIT_TUJUAN_TIDAK_BISA_DITULIS"
+scripts/backup.sh:45:    exit "$EXIT_LOCK_GAGAL"
+scripts/backup.sh:62:    exit "$EXIT_BACKUP_GAGAL"
+scripts/backup.sh:67:STATUS_AKHIR="$EXIT_OK"
+scripts/backup.sh:71:    STATUS_AKHIR="$EXIT_CHECKSUM_GAGAL"
+scripts/backup.sh:74:    STATUS_AKHIR="$EXIT_CHECKSUM_GAGAL"
+scripts/backup.sh:77:    STATUS_AKHIR="$EXIT_CHECKSUM_GAGAL"
+scripts/backup.sh:84:    exit "$EXIT_LAPORAN_GAGAL"
+scripts/backup.sh:87:if [ "$STATUS_AKHIR" -ne "$EXIT_OK" ]; then
+scripts/backup.sh:97:exit "$EXIT_OK"
+scripts/restore.sh:19:        exit "$EXIT_SUMBER_TIDAK_ADA"
+scripts/restore.sh:28:    exit "$EXIT_SUMBER_TIDAK_ADA"
+scripts/restore.sh:34:    exit "$EXIT_SUMBER_TIDAK_BISA_DIBACA"
+scripts/restore.sh:40:    exit "$EXIT_ARSIP_TIDAK_VALID"
+scripts/restore.sh:47:    exit "$EXIT_CHECKSUM_GAGAL"
+scripts/restore.sh:53:    exit "$EXIT_CHECKSUM_GAGAL"
+scripts/restore.sh:59:    exit "$EXIT_TUJUAN_TIDAK_BISA_DITULIS"
+scripts/restore.sh:69:    exit "$EXIT_RESTORE_GAGAL"
+scripts/restore.sh:75:    exit "$EXIT_RESTORE_KOSONG"
+scripts/restore.sh:81:exit "$EXIT_OK"
+scripts/validate.sh:26:    gagal "$EXIT_PARAM_SALAH" "Jumlah parameter salah. Penggunaan: $0 [<sumber> <tujuan>]"
+scripts/validate.sh:30:    gagal "$EXIT_PARAM_SALAH" "Parameter sumber/tujuan tidak boleh kosong."
+scripts/validate.sh:34:    gagal "$EXIT_SUMBER_TIDAK_ADA" "Sumber '$SUMBER' tidak ditemukan."
+scripts/validate.sh:38:gagal "$EXIT_SUMBER_BUKAN_DIREKTORI" "Sumber '$SUMBER' bukan direktori."
+scripts/validate.sh:42:    gagal "$EXIT_SUMBER_TIDAK_BISA_DIBACA" "Tidak ada hak akses baca pada sumber '$SUMBER'."
+scripts/validate.sh:47:    gagal "$EXIT_TUJUAN_TIDAK_BISA_DITULIS" "Tujuan '$TUJUAN' tidak ditemukan."
+scripts/validate.sh:51:    gagal "$EXIT_TUJUAN_TIDAK_BISA_DITULIS" "Tujuan '$TUJUAN' bukan direktori."
+scripts/validate.sh:55:    gagal "$EXIT_TUJUAN_TIDAK_BISA_DITULIS" "Tujuan '$TUJUAN' tidak bisa ditulisi."
+scripts/validate.sh:62:        gagal "$EXIT_PARAM_SALAH" "Tujuan '$TUJUAN' berada di dalam sumber '$SUMBER'."
+scripts/validate.sh:67:exit "$EXIT_OK"
+scripts/verify.sh:26:        return "$EXIT_SUMBER_TIDAK_ADA"
+scripts/verify.sh:33:        return "$EXIT_SUMBER_TIDAK_BISA_DIBACA"
+scripts/verify.sh:40:        return "$EXIT_PROSES_CHECKSUM_GAGAL"
+scripts/verify.sh:47:        return "$EXIT_PROSES_CHECKSUM_GAGAL"
+scripts/verify.sh:56:        return "$EXIT_PROSES_CHECKSUM_GAGAL"
+scripts/verify.sh:69:        return "$EXIT_TUJUAN_TIDAK_BISA_DITULIS"
+scripts/verify.sh:77:        return "$EXIT_TUJUAN_TIDAK_BISA_DITULIS"
+scripts/verify.sh:85:        return "$EXIT_TUJUAN_TIDAK_BISA_DITULIS"
+scripts/verify.sh:95:    return "$EXIT_OK"
+scripts/verify.sh:112:        return "$EXIT_SUMBER_TIDAK_ADA"
+scripts/verify.sh:119:        return "$EXIT_SUMBER_TIDAK_BISA_DIBACA"
+scripts/verify.sh:126:        return "$EXIT_CHECKSUM_TIDAK_VALID"
+scripts/verify.sh:133:        return "$EXIT_PROSES_CHECKSUM_GAGAL"
+scripts/verify.sh:140:        return "$EXIT_PROSES_CHECKSUM_GAGAL"
+scripts/verify.sh:147:        return "$EXIT_PROSES_CHECKSUM_GAGAL"
+scripts/verify.sh:154:        return "$EXIT_CHECKSUM_TIDAK_VALID"
+scripts/verify.sh:161:        return "$EXIT_PROSES_CHECKSUM_GAGAL"
+scripts/verify.sh:170:        return "$EXIT_PROSES_CHECKSUM_GAGAL"
+scripts/verify.sh:182:        return "$EXIT_OK"
+scripts/verify.sh:189:        return "$EXIT_CHECKSUM_TIDAK_VALID"
+scripts/verify.sh:201:    exit "$EXIT_PARAM_SALAH"
+scripts/verify.sh:222:        exit "$EXIT_PARAM_SALAH"

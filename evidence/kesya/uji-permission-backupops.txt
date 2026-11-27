@@ -1,0 +1,17 @@
+=== KONFIGURASI DIREKTORI DUMMY ===
+Mon Nov 23 12:48:51 AM WIB 2026
+uid=1001(uji_backupops) gid=1002(uji_backupops) groups=1002(uji_backupops),1001(backupops)
+uid=1002(uji_luar) gid=1003(uji_luar) groups=1003(uji_luar)
+backupops:x:1001:uji_backupops
+drwxrws--- 2 kesya backupops 80 Nov 23 00:48 /tmp/uji-backupops
+total 8
+-rw-rw---- 1 kesya         backupops 38 Nov 23 00:48 contoh.txt
+-rw-r--r-- 1 uji_backupops backupops 36 Nov 23 00:48 hasil-anggota.txt
+=== UJI ANGGOTA BACKUPOPS ===
+uid=1001(uji_backupops) gid=1002(uji_backupops) groups=1002(uji_backupops),1001(backupops)
+Data dummy untuk pengujian permission
+Exit status: 0
+=== UJI BUKAN ANGGOTA BACKUPOPS ===
+uid=1002(uji_luar) gid=1003(uji_luar) groups=1003(uji_luar)
+sh: 1: cannot create /tmp/uji-backupops/hasil-luar.txt: Permission denied
+Penulisan ditolak
